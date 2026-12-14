@@ -9,7 +9,7 @@ export default function Dashboard() {
     const [expenses, setExpenses] = useState([])
 
     useEffect(() => {
-    fetch('http://127.0.0.1:5000/expenses')
+    fetch('https://month-ivrknd5gm-fardin-alvis-projects.vercel.app/expenses')
         .then(res => res.json())
         .then(data => {
             setExpenses(data);
@@ -32,7 +32,7 @@ export default function Dashboard() {
 //     };
 
 //     try {
-//         const response = await fetch('http://127.0.0.1:5000/addExpense', {
+//         const response = await fetch('https://month-ivrknd5gm-fardin-alvis-projects.vercel.app/addExpense', {
 //             method: 'POST',
 //             headers: {
 //                 'Content-Type': 'application/json'
@@ -73,7 +73,7 @@ const handleSubmit = async (e) => {
     };
 
     try {
-        const response = await fetch('http://127.0.0.1:5000/addExpense', {
+        const response = await fetch('https://month-ivrknd5gm-fardin-alvis-projects.vercel.app/addExpense', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -117,7 +117,7 @@ const handleSubmit = async (e) => {
 // const handleDelete = async (id) => {
 //     try {
 //         const response = await fetch(
-//             `http://127.0.0.1:5000/deleteExpense/${id}`,
+//             `https://month-ivrknd5gm-fardin-alvis-projects.vercel.app/deleteExpense/${id}`,
 //             {
 //                 method: 'DELETE'
 //             }
@@ -154,7 +154,7 @@ const handleDelete = async (id) => {
 
     try {
         const response = await fetch(
-            `http://127.0.0.1:5000/deleteExpense/${id}`,
+            `https://month-ivrknd5gm-fardin-alvis-projects.vercel.app/deleteExpense/${id}`,
             {
                 method: 'DELETE'
             }
