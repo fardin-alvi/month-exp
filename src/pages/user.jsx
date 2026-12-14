@@ -28,7 +28,7 @@ export default function User() {
             const token = await user.getIdToken();
 
             const response = await fetch(
-                'https://month-ivrknd5gm-fardin-alvis-projects.vercel.app/userExpenses',
+                'https://month-exp.vercel.app//userExpenses',
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -90,7 +90,7 @@ export default function User() {
             const token = await user.getIdToken();
 
             const response = await fetch(
-                'https://month-ivrknd5gm-fardin-alvis-projects.vercel.app/userExpenses',
+                'https://month-exp.vercel.app//userExpenses',
                 {
                     method: 'POST',
                     headers: {
@@ -153,7 +153,7 @@ if (!result.isConfirmed) return;
             const token = await user.getIdToken();
 
             const response = await fetch(
-                `https://month-ivrknd5gm-fardin-alvis-projects.vercel.app/userExpenses/${id}`,
+                `https://month-exp.vercel.app//userExpenses/${id}`,
                 {
                     method: 'DELETE',
                     headers: {
