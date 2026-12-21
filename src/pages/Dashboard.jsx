@@ -9,7 +9,7 @@ export default function Dashboard() {
     const [expenses, setExpenses] = useState([])
 
     useEffect(() => {
-    fetch('https://month-exp.vercel.app//expenses')
+    fetch('https://month-exp.vercel.app/expenses')
         .then(res => res.json())
         .then(data => {
             setExpenses(data);
@@ -73,7 +73,7 @@ const handleSubmit = async (e) => {
     };
 
     try {
-        const response = await fetch('https://month-exp.vercel.app//addExpense', {
+        const response = await fetch('https://month-exp.vercel.app/addExpense', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -154,7 +154,7 @@ const handleDelete = async (id) => {
 
     try {
         const response = await fetch(
-            `https://month-exp.vercel.app//deleteExpense/${id}`,
+            `https://month-exp.vercel.app/deleteExpense/${id}`,
             {
                 method: 'DELETE'
             }
