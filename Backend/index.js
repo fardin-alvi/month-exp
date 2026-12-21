@@ -7,14 +7,18 @@ require('dotenv').config();
 
 const app = express();
 
+
 app.use(cors({
     origin: [
+        'https://month-exp.web.app',
+        'https://month-exp.firebaseapp.com',
         'https://month-exp-client.vercel.app',
         'http://localhost:5173'
     ],
     methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
 
 app.use(express.json());
 
