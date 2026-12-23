@@ -139,7 +139,6 @@ const handleDelete = async (id) => {
 
     const result = await Swal.fire({
         title: 'Are you sure?',
-        text: "You won't be able to recover this expense!",
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#d33',
@@ -188,10 +187,30 @@ const handleDelete = async (id) => {
     }
 };
 
-    const monthlyTotal = expenses
-        .filter((item) => item.date.startsWith(month))
+const formatDate = (dateString) => {
+    const [year, month, day] = dateString.split('-');
+
+    const dateObj = new Date(
+        Number(year),
+        Number(month) - 1,
+        Number(day)
+    );
+
+    const monthName = dateObj.toLocaleString('en-US', {
+        month: 'short'
+    });
+
+    return `${monthName}-${day}`;
+};
+
+const monthlyTotal = month
+    ? expenses
+        .filter((item) => item.date?.startsWith(month))
         .reduce((total, item) => total + Number(item.price), 0)
-    
+    : 0;
+        const sortedExpenses = expenses
+    .filter((item) => month && item.date?.startsWith(month))
+    .sort((a, b) => a.date.localeCompare(b.date));
     return (
         <div className="min-h-screen bg-gray-100 pb-10">
             
@@ -216,13 +235,16 @@ const handleDelete = async (id) => {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Select Month</label>
-                                <input
-                                    type="month"
-                                    value={month}
-                                    onChange={(e) => setMonth(e.target.value)}
-                                    required
-                                    className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
-                                />
+                              <input
+    type="month"
+    value={month}
+    onChange={(e) => {
+        setMonth(e.target.value);
+        setDate("");
+    }}
+    required
+    className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+/>
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Person</label>
@@ -241,13 +263,24 @@ const handleDelete = async (id) => {
                         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
                             <div className="sm:col-span-1">
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Date</label>
-                                <input
-                                    type="date"
-                                    value={date}
-                                    onChange={(e) => setDate(e.target.value)}
-                                    required
-                                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
-                                />
+                               <input
+    type="date"
+    value={date}
+    onChange={(e) => setDate(e.target.value)}
+    disabled={!month}
+    min={month ? `${month}-01` : undefined}
+    max={
+        month
+            ? `${month}-${new Date(
+                Number(month.split('-')[0]),
+                Number(month.split('-')[1]),
+                0
+            ).getDate()}`
+            : undefined
+    }
+    required
+    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none disabled:bg-gray-100 disabled:cursor-not-allowed"
+/>
                             </div>
                             <div className="sm:col-span-2">
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Product Name</label>
@@ -299,14 +332,19 @@ const handleDelete = async (id) => {
                                 </tr>
                             </thead>
                             <tbody>
-                                {expenses.length === 0 ? (
-                                    <tr>
-                                        <td colSpan="5" className="text-center p-4 text-gray-500">No expenses added yet.</td>
-                                    </tr>
-                                ) : (
-                                    expenses.map((item) => (
+                             {!month || sortedExpenses.length === 0 ? (
+    <tr>
+        <td colSpan="5" className="text-center p-4 text-gray-500">
+            {!month
+                ? "Please select a month to view expenses."
+                : "No expenses found for this month."
+            }
+        </td>
+    </tr>
+) : (
+                                    sortedExpenses.map((item) => (
                                         <tr key={item._id} className="border-b hover:bg-gray-50">
-                                            <td className="p-3">{item.date}</td>
+                                            <td className="p-3">{formatDate(item.date)}</td>
                                             <td className="p-3">{item.name}</td>
                                             <td className="p-3">{item.product}</td>
                                             <td className="p-3 text-right font-medium">{item.price.toLocaleString("en-BD")}</td>
